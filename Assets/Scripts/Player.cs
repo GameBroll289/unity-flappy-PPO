@@ -7,6 +7,9 @@ public class Player : MonoBehaviour
     public float gravity = -9.81f;
     public float tilt = 5f;
 
+    
+    private bool jumpRequested = false;
+
     private SpriteRenderer spriteRenderer;
     private Vector3 direction;
     private int spriteIndex;
@@ -31,15 +34,27 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0)) {
+        // 1. Capture the human input instantly 🎮
+        if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0)) 
+        {
+            jumpRequested = true;
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        // 2. Apply the jump force 🚀
+        if (jumpRequested) 
+        {
             direction = Vector3.up * strength;
+            jumpRequested = false; // Reset the flag so we don't jump forever!
         }
 
-        // Apply gravity and update the position
-        direction.y += gravity * Time.deltaTime;
-        transform.position += direction * Time.deltaTime;
+        // 3. Apply gravity and movement using the fixed physics timer ⏱️
+        direction.y += gravity * Time.fixedDeltaTime;
+        transform.position += direction * Time.fixedDeltaTime;
 
-        // Tilt the bird based on the direction
+        // 4. Tilt the bird 📐
         Vector3 rotation = transform.eulerAngles;
         rotation.z = direction.y * tilt;
         transform.eulerAngles = rotation;
