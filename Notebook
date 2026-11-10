@@ -1,0 +1,5 @@
+Ideas on how to get Flappy Bird with PPO. 
+
+Find the pipes on the front half of screen and give the cords of the upper and lower parts of opening. Also give distance of pipes to the middle of screen.
+
+For bird give its rotation axis and its y cordinate. 
