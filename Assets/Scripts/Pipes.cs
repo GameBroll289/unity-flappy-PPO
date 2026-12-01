@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class Pipes : MonoBehaviour
 {
@@ -7,18 +7,17 @@ public class Pipes : MonoBehaviour
     public float speed = 5f;
     public float gap = 3f;
 
-    private float leftEdge;
+    private float leftEdge = -8f;
 
     private void Start()
     {
-        leftEdge = Camera.main.ScreenToWorldPoint(Vector3.zero).x - 1f;
         top.position += Vector3.up * gap / 2;
         bottom.position += Vector3.down * gap / 2;
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
-        transform.position += speed * Time.deltaTime * Vector3.left;
+        transform.position += speed * Time.fixedDeltaTime * Vector3.left;
 
         if (transform.position.x < leftEdge) {
             Destroy(gameObject);

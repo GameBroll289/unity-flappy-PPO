@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class Player : MonoBehaviour
 {
@@ -8,15 +8,19 @@ public class Player : MonoBehaviour
     public float tilt = 5f;
 
     
+    public float VerticalVelocity => direction.y;
+
     private bool jumpRequested = false;
 
     private SpriteRenderer spriteRenderer;
+    private BirdAgent agent;
     private Vector3 direction;
     private int spriteIndex;
 
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        agent = GetComponent<BirdAgent>();
     }
 
     private void Start()
@@ -26,11 +30,20 @@ public class Player : MonoBehaviour
 
     private void OnEnable()
     {
+        ResetPlayer();
+    }
+
+    public void ResetPlayer()
+    {
         Vector3 position = transform.position;
         position.y = 0f;
         transform.position = position;
         direction = Vector3.zero;
+        transform.eulerAngles = Vector3.zero;
+        jumpRequested = false;
     }
+
+    public void TriggerJump() => jumpRequested = true;
 
     private void Update()
     {
@@ -76,9 +89,17 @@ public class Player : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Obstacle")) {
-            GameManager.Instance.GameOver();
+            if (agent != null) {
+                agent.AddReward(-1f);
+                agent.EndEpisode();
+            } else {
+                GameManager.Instance.GameOver();
+            }
         } else if (other.gameObject.CompareTag("Scoring")) {
             GameManager.Instance.IncreaseScore();
+            if (agent != null) {
+                agent.AddReward(1f);
+            }
         }
     }
 

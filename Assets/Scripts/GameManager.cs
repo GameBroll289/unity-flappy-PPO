@@ -32,7 +32,11 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        Pause();
+        if (FindAnyObjectByType<BirdAgent>() != null) {
+            Play();
+        } else {
+            Pause();
+        }
     }
 
     public void Pause()
@@ -44,17 +48,27 @@ public class GameManager : MonoBehaviour
     public void Play()
     {
         score = 0;
-        scoreText.text = score.ToString();
+        if (scoreText != null) {
+            scoreText.text = score.ToString();
+        }
 
-        playButton.SetActive(false);
-        gameOver.SetActive(false);
+        if (playButton != null) {
+            playButton.SetActive(false);
+        }
+        if (gameOver != null) {
+            gameOver.SetActive(false);
+        }
 
-        Time.timeScale = 1f;
+        if (Time.timeScale == 0f) {
+            Time.timeScale = 1f;
+        }
         player.enabled = true;
+        player.ResetPlayer();
 
-        Pipes[] pipes = FindObjectsOfType<Pipes>();
+        Pipes[] pipes = FindObjectsByType<Pipes>(FindObjectsSortMode.None);
 
         for (int i = 0; i < pipes.Length; i++) {
+            pipes[i].gameObject.SetActive(false);
             Destroy(pipes[i].gameObject);
         }
     }
