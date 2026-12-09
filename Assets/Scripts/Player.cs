@@ -3,8 +3,9 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     public Sprite[] sprites;
-    public float strength = 5f;
-    public float gravity = -9.81f;
+    public float strength = 6.2f;
+    public float gravity = -22f;
+    public float maxFallSpeed = -10f;
     public float tilt = 5f;
 
     
@@ -69,11 +70,12 @@ public class Player : MonoBehaviour
 
         // 3. Apply gravity and movement using the fixed physics timer ⏱️
         direction.y += gravity * Time.fixedDeltaTime;
+        if (direction.y < maxFallSpeed) { direction.y = maxFallSpeed; }
         transform.position += direction * Time.fixedDeltaTime;
 
         // 4. Tilt the bird 📐
         Vector3 rotation = transform.eulerAngles;
-        rotation.z = direction.y * tilt;
+        rotation.z = Mathf.Clamp(direction.y * 8f, -80f, 25f);
         transform.eulerAngles = rotation;
     }
 
