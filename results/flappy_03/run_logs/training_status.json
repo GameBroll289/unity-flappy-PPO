@@ -1,0 +1,110 @@
+{
+    "FlappyBird": {
+        "checkpoints": [
+            {
+                "steps": 869958,
+                "file_path": "results\\flappy_03\\FlappyBird\\FlappyBird-869958.onnx",
+                "reward": 16.511817126111552,
+                "creation_time": 1796842842.365782,
+                "auxillary_file_paths": [
+                    "results\\flappy_03\\FlappyBird\\FlappyBird-869958.pt"
+                ]
+            },
+            {
+                "steps": 879961,
+                "file_path": "results\\flappy_03\\FlappyBird\\FlappyBird-879961.onnx",
+                "reward": 27.316664981345337,
+                "creation_time": 1796842889.1482773,
+                "auxillary_file_paths": [
+                    "results\\flappy_03\\FlappyBird\\FlappyBird-879961.pt"
+                ]
+            },
+            {
+                "steps": 889996,
+                "file_path": "results\\flappy_03\\FlappyBird\\FlappyBird-889996.onnx",
+                "reward": 27.038233554538557,
+                "creation_time": 1796842936.000274,
+                "auxillary_file_paths": [
+                    "results\\flappy_03\\FlappyBird\\FlappyBird-889996.pt"
+                ]
+            },
+            {
+                "steps": 899947,
+                "file_path": "results\\flappy_03\\FlappyBird\\FlappyBird-899947.onnx",
+                "reward": 23.779998660087585,
+                "creation_time": 1796842984.8390317,
+                "auxillary_file_paths": [
+                    "results\\flappy_03\\FlappyBird\\FlappyBird-899947.pt"
+                ]
+            },
+            {
+                "steps": 909956,
+                "file_path": "results\\flappy_03\\FlappyBird\\FlappyBird-909956.onnx",
+                "reward": 21.96999834265028,
+                "creation_time": 1796843031.6907904,
+                "auxillary_file_paths": [
+                    "results\\flappy_03\\FlappyBird\\FlappyBird-909956.pt"
+                ]
+            },
+            {
+                "steps": 919990,
+                "file_path": "results\\flappy_03\\FlappyBird\\FlappyBird-919990.onnx",
+                "reward": 24.27454366467216,
+                "creation_time": 1796843079.310861,
+                "auxillary_file_paths": [
+                    "results\\flappy_03\\FlappyBird\\FlappyBird-919990.pt"
+                ]
+            },
+            {
+                "steps": 929977,
+                "file_path": "results\\flappy_03\\FlappyBird\\FlappyBird-929977.onnx",
+                "reward": 18.48849873840809,
+                "creation_time": 1796843130.2983735,
+                "auxillary_file_paths": [
+                    "results\\flappy_03\\FlappyBird\\FlappyBird-929977.pt"
+                ]
+            },
+            {
+                "steps": 939998,
+                "file_path": "results\\flappy_03\\FlappyBird\\FlappyBird-939998.onnx",
+                "reward": 21.732855643544877,
+                "creation_time": 1796843202.3599296,
+                "auxillary_file_paths": [
+                    "results\\flappy_03\\FlappyBird\\FlappyBird-939998.pt"
+                ]
+            },
+            {
+                "steps": 949941,
+                "file_path": "results\\flappy_03\\FlappyBird\\FlappyBird-949941.onnx",
+                "reward": 24.55333165327708,
+                "creation_time": 1796843370.2195842,
+                "auxillary_file_paths": [
+                    "results\\flappy_03\\FlappyBird\\FlappyBird-949941.pt"
+                ]
+            },
+            {
+                "steps": 956102,
+                "file_path": "results\\flappy_03\\FlappyBird\\FlappyBird-956102.onnx",
+                "reward": 21.610950910619326,
+                "creation_time": 1796843489.5806906,
+                "auxillary_file_paths": [
+                    "results\\flappy_03\\FlappyBird\\FlappyBird-956102.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 956102,
+            "file_path": "results\\flappy_03\\FlappyBird.onnx",
+            "reward": 21.610950910619326,
+            "creation_time": 1796843489.5806906,
+            "auxillary_file_paths": [
+                "results\\flappy_03\\FlappyBird\\FlappyBird-956102.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2+cpu"
+    }
+}

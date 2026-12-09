@@ -1,0 +1,47 @@
+{
+    "FlappyBird": {
+        "checkpoints": [
+            {
+                "steps": 92877,
+                "file_path": "results\\flappy_01\\FlappyBird\\FlappyBird-92877.onnx",
+                "reward": 6.466190034434909,
+                "creation_time": 1796603284.160998,
+                "auxillary_file_paths": [
+                    "results\\flappy_01\\FlappyBird\\FlappyBird-92877.pt"
+                ]
+            },
+            {
+                "steps": 122015,
+                "file_path": "results\\flappy_01\\FlappyBird\\FlappyBird-122015.onnx",
+                "reward": null,
+                "creation_time": 1796604185.432466,
+                "auxillary_file_paths": [
+                    "results\\flappy_01\\FlappyBird\\FlappyBird-122015.pt"
+                ]
+            },
+            {
+                "steps": 187212,
+                "file_path": "results\\flappy_01\\FlappyBird\\FlappyBird-187212.onnx",
+                "reward": 39.9799964427948,
+                "creation_time": 1796605204.717922,
+                "auxillary_file_paths": [
+                    "results\\flappy_01\\FlappyBird\\FlappyBird-187212.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 187212,
+            "file_path": "results\\flappy_01\\FlappyBird.onnx",
+            "reward": 39.9799964427948,
+            "creation_time": 1796605204.717922,
+            "auxillary_file_paths": [
+                "results\\flappy_01\\FlappyBird\\FlappyBird-187212.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2+cpu"
+    }
+}

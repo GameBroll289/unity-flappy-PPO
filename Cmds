@@ -1,0 +1,11 @@
+Watch live in the Editor: mlagents-learn ppo_config.yaml --run-id=flappy_03 --time-scale=1 --resume
+
+Results Saving: tensorboard --logdir results
+
+Headless Training: 
+mlagents-learn ppo_config.yaml --run-id=flappy_01 --env=Build/FlappyBird.exe --num-envs=8 --no-graphics --time-scale=30
+To Replace Weights: mlagents-learn ppo_config.yaml --run-id=flappy_01 --env=Build/FlappyBird.exe --num-envs=8 --no-graphics --time-scale=30 --force
+To Resume Training: mlagents-learn ppo_config.yaml --run-id=flappy_01 --env=Build/FlappyBird.exe --num-envs=8 --no-graphics --time-scale=30 --resume
+
+conda env list
+conda activate mlagents

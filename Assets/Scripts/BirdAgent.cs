@@ -6,9 +6,9 @@ using UnityEngine;
 
 public class BirdAgent : Unity.MLAgents.Agent
 {
-    private const int PipeSlots = 2;
+    private const int PipeSlots = 3;
     private const float ActivePipeMinX = -0.6f;
-    private const float DefaultPipeX = 6f;
+    private const float DefaultPipeX = 12f;
     private const float DefaultPipeTopY = 1.5f;
     private const float DefaultPipeBottomY = -1.5f;
 
@@ -23,7 +23,7 @@ public class BirdAgent : Unity.MLAgents.Agent
 
     public override void OnEpisodeBegin()
     {
-        if (GameManager.Instance != null) {
+        if (GameManager.Instance != null && GameManager.Instance.trainingMode) {
             GameManager.Instance.Play();
         }
     }
@@ -34,7 +34,7 @@ public class BirdAgent : Unity.MLAgents.Agent
         sensor.AddObservation(player.transform.position.y / 5f);
         sensor.AddObservation(player.VerticalVelocity / 10f);
 
-        // Next 2 pipes (6 inputs): x, topY, bottomY for each slot
+        // Next 3 pipes (9 inputs): x, topY, bottomY for each slot
         Pipes[] allPipes = FindObjectsByType<Pipes>(FindObjectsSortMode.None);
         List<Pipes> activePipes = new List<Pipes>(allPipes.Length);
 
@@ -68,13 +68,18 @@ public class BirdAgent : Unity.MLAgents.Agent
     {
         if (actions.DiscreteActions[0] == 1) {
             player.TriggerJump();
+            AddReward(-0.01f);
         }
 
         AddReward(0.01f);
 
         if (player.transform.position.y > 5f) {
             AddReward(-1f);
-            EndEpisode();
+            if (GameManager.Instance != null && GameManager.Instance.trainingMode) {
+                EndEpisode();
+            } else if (GameManager.Instance != null) {
+                GameManager.Instance.GameOver();
+            }
         }
     }
 

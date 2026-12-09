@@ -1,0 +1,29 @@
+{
+    "FlappyBird": {
+        "checkpoints": [
+            {
+                "steps": 14264,
+                "file_path": "results\\flappy_live\\FlappyBird\\FlappyBird-14264.onnx",
+                "reward": -0.49200003972420325,
+                "creation_time": 1796601442.8628387,
+                "auxillary_file_paths": [
+                    "results\\flappy_live\\FlappyBird\\FlappyBird-14264.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 14264,
+            "file_path": "results\\flappy_live\\FlappyBird.onnx",
+            "reward": -0.49200003972420325,
+            "creation_time": 1796601442.8628387,
+            "auxillary_file_paths": [
+                "results\\flappy_live\\FlappyBird\\FlappyBird-14264.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2+cpu"
+    }
+}

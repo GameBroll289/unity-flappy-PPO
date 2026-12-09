@@ -12,6 +12,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject playButton;
     [SerializeField] private GameObject gameOver;
 
+    [Header("Mode")]
+    public bool trainingMode = true;
+
     public int score { get; private set; } = 0;
 
     private void Awake()
@@ -23,6 +26,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.T)) {
+            Time.timeScale = (Time.timeScale > 1f) ? 1f : 20f;
+        }
+    }
     private void OnDestroy()
     {
         if (Instance == this) {
@@ -32,7 +41,7 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        if (FindAnyObjectByType<BirdAgent>() != null) {
+        if (trainingMode) {
             Play();
         } else {
             Pause();
@@ -71,12 +80,21 @@ public class GameManager : MonoBehaviour
             pipes[i].gameObject.SetActive(false);
             Destroy(pipes[i].gameObject);
         }
+
+        if (spawner != null) {
+            spawner.enabled = false;
+            spawner.enabled = true;
+        }
     }
 
     public void GameOver()
     {
-        playButton.SetActive(true);
-        gameOver.SetActive(true);
+        if (playButton != null) {
+            playButton.SetActive(true);
+        }
+        if (gameOver != null) {
+            gameOver.SetActive(true);
+        }
 
         Pause();
     }
@@ -84,7 +102,9 @@ public class GameManager : MonoBehaviour
     public void IncreaseScore()
     {
         score++;
-        scoreText.text = score.ToString();
+        if (scoreText != null) {
+            scoreText.text = score.ToString();
+        }
     }
 
 }

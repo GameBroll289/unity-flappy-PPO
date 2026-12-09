@@ -47,6 +47,10 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.Instance != null && GameManager.Instance.trainingMode) {
+            return;
+        }
+
         // 1. Capture the human input instantly 🎮
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0)) 
         {
@@ -91,8 +95,13 @@ public class Player : MonoBehaviour
         if (other.gameObject.CompareTag("Obstacle")) {
             if (agent != null) {
                 agent.AddReward(-1f);
-                agent.EndEpisode();
-            } else {
+            }
+
+            if (GameManager.Instance != null && GameManager.Instance.trainingMode) {
+                if (agent != null) {
+                    agent.EndEpisode();
+                }
+            } else if (GameManager.Instance != null) {
                 GameManager.Instance.GameOver();
             }
         } else if (other.gameObject.CompareTag("Scoring")) {
